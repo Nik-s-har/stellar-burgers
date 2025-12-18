@@ -1,4 +1,9 @@
-import { configureStore } from '@reduxjs/toolkit';
+import { configureStore, combineReducers } from '@reduxjs/toolkit';
+import ingredientsReducer from './slices/burgerIngredientsSlice';
+import constructorReducer from './slices/burgerConstructorSlice';
+import ordersReducer from './slices/ordersSlice';
+import feedReducer from './slices/feedsSlice';
+import userReduser from './slices/userSlice';
 
 import {
   TypedUseSelectorHook,
@@ -6,7 +11,14 @@ import {
   useSelector as selectorHook
 } from 'react-redux';
 
-const rootReducer = () => {}; // Заменить на импорт настоящего редьюсера
+//const rootReducer = () => {}; // Заменить на импорт настоящего редьюсера
+const rootReducer = combineReducers({
+  ingredients: ingredientsReducer,
+  burgerConstructor: constructorReducer,
+  orders: ordersReducer,
+  feed: feedReducer,
+  user: userReduser
+});
 
 const store = configureStore({
   reducer: rootReducer,
