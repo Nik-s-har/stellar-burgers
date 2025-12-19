@@ -24,8 +24,8 @@ import { OrderInfo } from '../order-info';
 import { Modal } from '../modal';
 import '../../index.css';
 import styles from './app.module.css';
-import { getIngredients } from '@slices/index';
-import { getFeeds } from '@slices/index';
+import { getIngredients } from '@slices';
+
 import { checkUserAuth } from '@thunk';
 
 import { AppHeader } from '@components';
@@ -37,13 +37,13 @@ const App = () => {
   const navigate = useNavigate();
   useEffect(() => {
     dispatch(getIngredients());
-    dispatch(getFeeds());
     dispatch(checkUserAuth());
   }, [dispatch]);
 
   const profileMatch = useMatch('/profile/orders/:number')?.params.number;
   const feedMatch = useMatch('/feed/:number')?.params.number;
   const orderNumber = profileMatch || feedMatch;
+  const handleModalClose = () => navigate(-1);
 
   return (
     <div className={styles.app}>
@@ -136,12 +136,7 @@ const App = () => {
           <Route
             path='/ingredients/:id'
             element={
-              <Modal
-                title='Детали ингредиента'
-                onClose={() => {
-                  navigate(-1);
-                }}
-              >
+              <Modal title='Детали ингредиента' onClose={handleModalClose}>
                 <IngredientDetails />
               </Modal>
             }
@@ -152,9 +147,7 @@ const App = () => {
               <ProtectedRoute>
                 <Modal
                   title={`#${orderNumber && orderNumber.padStart(6, '0')}`}
-                  onClose={() => {
-                    navigate(-1);
-                  }}
+                  onClose={handleModalClose}
                 >
                   <OrderInfo />
                 </Modal>
@@ -166,9 +159,7 @@ const App = () => {
             element={
               <Modal
                 title={`#${orderNumber && orderNumber.padStart(6, '0')}`}
-                onClose={() => {
-                  navigate(-1);
-                }}
+                onClose={handleModalClose}
               >
                 <OrderInfo />
               </Modal>

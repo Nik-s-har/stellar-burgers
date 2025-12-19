@@ -1,7 +1,7 @@
 import { FC, SyntheticEvent, useState } from 'react';
 import { useDispatch, useSelector } from '../../services/store';
 //import { TLoginData } from '@api';
-import { selectErrorText } from '@slices/index';
+import { selectErrorText } from '@slices';
 import { loginUser } from '@thunk';
 import { LoginUI } from '@ui-pages';
 

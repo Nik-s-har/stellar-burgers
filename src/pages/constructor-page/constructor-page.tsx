@@ -1,5 +1,5 @@
 import { useSelector } from '../../services/store';
-import { selectIsIngredientsLoading } from '@slices/index';
+import { selectIsIngredientsLoading } from '@slices';
 import styles from './constructor-page.module.css';
 
 import { BurgerIngredients } from '../../components';

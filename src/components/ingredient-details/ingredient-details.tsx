@@ -3,7 +3,7 @@ import { Preloader } from '../ui/preloader';
 import { IngredientDetailsUI } from '../ui/ingredient-details';
 import { useSelector } from '../../services/store';
 import { useParams } from 'react-router-dom';
-import { selectIngredientData } from '@slices/index';
+import { selectIngredientData } from '@slices';
 
 export const IngredientDetails: FC = () => {
   /** TODO: взять переменную из стора */

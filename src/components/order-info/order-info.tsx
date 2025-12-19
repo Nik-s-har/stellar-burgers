@@ -5,7 +5,7 @@ import { Preloader } from '../ui/preloader';
 import { OrderInfoUI } from '../ui/order-info';
 import { TIngredient } from '@utils-types';
 import { selectOrderByNumber } from '../../services/selector';
-import { selectAllIngredients } from '@slices/index';
+import { selectAllIngredients } from '@slices';
 import { getOrderByNumber } from '@thunk';
 
 export const OrderInfo: FC = () => {

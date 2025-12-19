@@ -5,14 +5,14 @@ import { BurgerConstructorUI } from '@ui';
 
 import { useSelector, useDispatch } from '../../services/store';
 import { TOrder } from '@utils-types';
-import { selectConstructorState, clear } from '@slices/index';
-import { selectIsAuthenticated } from '@slices/index';
+import { selectConstructorState, clear } from '@slices';
+import { selectIsAuthenticated } from '@slices';
 import {
   selectOrderRequest,
   selectOrderModalData,
   setOrderRequest,
   setOrderModalData
-} from '@slices/index';
+} from '@slices';
 import { orderBurger } from '@thunk';
 
 export const BurgerConstructor: FC = () => {
@@ -37,11 +37,13 @@ export const BurgerConstructor: FC = () => {
       constructorItems.bun._id
     ];
     dispatch(orderBurger(ingredientsIds));
-    dispatch(clear());
   };
   const closeOrderModal = () => {
     dispatch(setOrderRequest(false));
-    dispatch(setOrderModalData(null));
+    if (orderData) {
+      dispatch(setOrderModalData(null));
+      dispatch(clear());
+    }
   };
 
   const price = useMemo(

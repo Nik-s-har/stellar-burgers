@@ -6,7 +6,7 @@ import { TIngredient } from '@utils-types';
 import { OrderCardUI } from '../ui/order-card';
 
 import { useSelector } from '../../services/store';
-import { selectBuns, selectMains, selectSauces } from '@slices/index';
+import { selectBuns, selectMains, selectSauces } from '@slices';
 
 const maxIngredients = 6;
 

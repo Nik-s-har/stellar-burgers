@@ -1,7 +1,7 @@
 import { FC, SyntheticEvent, useState } from 'react';
 import { useDispatch, useSelector } from '../../services/store';
 import { RegisterUI } from '@ui-pages';
-import { selectErrorText } from '@slices/index';
+import { selectErrorText } from '@slices';
 import { registerUser } from '@thunk';
 
 export const Register: FC = () => {

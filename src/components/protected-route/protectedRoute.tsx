@@ -1,5 +1,5 @@
 import { useSelector } from '../../services/store';
-import { selectIsAuthChecked, selectUserData } from '@slices/index';
+import { selectIsAuthChecked, selectUserData } from '@slices';
 import { Preloader } from '@ui';
 import { Navigate, useLocation } from 'react-router';
 

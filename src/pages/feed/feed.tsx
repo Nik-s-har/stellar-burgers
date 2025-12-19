@@ -1,14 +1,19 @@
+import { FC, useEffect } from 'react';
+import { useNavigate } from 'react-router-dom';
+import { useDispatch, useSelector } from '../../services/store';
 import { Preloader } from '@ui';
 import { FeedUI } from '@ui-pages';
 import { TOrder } from '@utils-types';
-import { FC } from 'react';
-import { useNavigate } from 'react-router-dom';
 
-import { useSelector } from '../../services/store';
-import { selectOrders } from '@slices/index';
+import { selectOrders } from '@slices';
+import { getFeeds } from '@slices';
 
 export const Feed: FC = () => {
   const navigate = useNavigate();
+  const dispatch = useDispatch();
+  useEffect(() => {
+    dispatch(getFeeds());
+  }, [dispatch]);
   /** TODO: взять переменную из стора */
   const orders: TOrder[] = useSelector(selectOrders);
 

@@ -4,7 +4,7 @@ import { TOrder, TOrdersData } from '@utils-types';
 import { FeedInfoUI } from '../ui/feed-info';
 
 import { useSelector } from '../../services/store';
-import { selectOrders, selectFeed } from '@slices/index';
+import { selectOrders, selectFeed } from '@slices';
 
 const getOrders = (orders: TOrder[], status: string): number[] =>
   orders

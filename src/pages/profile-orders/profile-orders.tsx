@@ -2,7 +2,7 @@ import { ProfileOrdersUI } from '@ui-pages';
 import { TOrder } from '@utils-types';
 import { FC, useEffect } from 'react';
 import { useDispatch, useSelector } from '../../services/store';
-import { selectOrdersHistory } from '@slices/index';
+import { selectOrdersHistory } from '@slices';
 import { getOrders } from '@thunk';
 
 export const ProfileOrders: FC = () => {

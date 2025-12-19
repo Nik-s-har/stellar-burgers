@@ -1,5 +1,5 @@
 import { createAsyncThunk } from '@reduxjs/toolkit';
-import { setCookie, getCookie } from '../../utils/cookie';
+import { setCookie, getCookie, deleteCookie } from '../../utils/cookie';
 import {
   TLoginData,
   TRegisterData,
@@ -52,6 +52,8 @@ export const logoutUser = createAsyncThunk(
       if (!data?.success) {
         return rejectWithValue(data);
       }
+      deleteCookie('accessToken');
+      localStorage.removeItem('refreshToken');
     } catch (err) {
       return rejectWithValue((err as Error).message || 'Unknown error');
     }
@@ -78,7 +80,7 @@ export const checkUserAuth = createAsyncThunk(
   async (_, { rejectWithValue }) => {
     try {
       const accessToken = getCookie('accessToken');
-      if (!accessToken) return null;
+      if (!accessToken) return rejectWithValue('Пользователь неавторизован');
       const data = await getUserApi();
       if (!data?.success) {
         return rejectWithValue(data);
