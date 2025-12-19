@@ -42,7 +42,6 @@ export const BurgerConstructor: FC = () => {
     dispatch(setOrderRequest(false));
     if (orderData) {
       dispatch(setOrderModalData(null));
-      dispatch(clear());
     }
   };
 

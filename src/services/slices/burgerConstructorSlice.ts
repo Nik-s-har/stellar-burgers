@@ -2,6 +2,7 @@ import { createSlice, PayloadAction } from '@reduxjs/toolkit';
 import { v4 as uuid } from 'uuid';
 import { TIngredient, TConstructorIngredient } from '@utils-types';
 import type { RootState } from '../../services/store';
+import { orderBurger } from '@thunk';
 
 type ConstructorState = {
   bun: TConstructorIngredient;
@@ -57,6 +58,12 @@ const burgerConstructorSlice = createSlice({
       state.bun = initialState.bun;
       state.ingredients = [];
     }
+  },
+  extraReducers: (builder) => {
+    builder.addCase(orderBurger.fulfilled, (state) => {
+      state.bun = initialState.bun;
+      state.ingredients = [];
+    });
   }
 });
 
