@@ -1,22 +1,36 @@
-import { FC, useMemo } from 'react';
+import { FC, useMemo, useEffect } from 'react';
+import { useSelector, useDispatch } from '../../services/store';
+import { useParams } from 'react-router-dom';
 import { Preloader } from '../ui/preloader';
 import { OrderInfoUI } from '../ui/order-info';
 import { TIngredient } from '@utils-types';
+import { selectOrderByNumber } from '../../services/selector';
+import { selectAllIngredients } from '@slices';
+import { getOrderByNumber } from '@thunk';
 
 export const OrderInfo: FC = () => {
   /** TODO: взять переменные orderData и ingredients из стора */
-  const orderData = {
-    createdAt: '',
-    ingredients: [],
-    _id: '',
-    status: '',
-    name: '',
-    updatedAt: 'string',
-    number: 0
-  };
+  const dispatch = useDispatch();
+  const { number } = useParams();
+  if (!number) return;
+  const orderData = useSelector(selectOrderByNumber(number));
+  const allIngredients = useSelector(selectAllIngredients);
+  const numberDigital = +number;
+  useEffect(() => {
+    if (!orderData && numberDigital) {
+      dispatch(getOrderByNumber(numberDigital));
+    }
+  }, [dispatch, number]);
 
-  const ingredients: TIngredient[] = [];
-
+  const ingredients = useMemo(
+    () =>
+      orderData
+        ? orderData.ingredients
+            .map((id) => allIngredients.find((item) => item._id === id))
+            .filter((item): item is TIngredient => Boolean(item))
+        : [],
+    [orderData, allIngredients]
+  );
   /* Готовим данные для отображения */
   const orderInfo = useMemo(() => {
     if (!orderData || !ingredients.length) return null;
