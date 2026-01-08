@@ -1,4 +1,4 @@
-import { createSlice } from '@reduxjs/toolkit';
+import { createSlice, isRejected, isPending } from '@reduxjs/toolkit';
 import { TUser } from '@utils-types';
 import type { RootState } from '@store';
 import {
@@ -17,7 +17,7 @@ type TUserState = {
   errorText: string;
 };
 
-const initialState: TUserState = {
+export const userInitialState: TUserState = {
   isAuthChecked: false,
   isAuthenticated: false,
   data: null,
@@ -25,40 +25,17 @@ const initialState: TUserState = {
   errorText: ''
 };
 
-// type TErrorResponse = {
-//   success?: boolean;
-//   message: string;
-// };
-
 export const userSlice = createSlice({
   name: 'user',
-  initialState,
+  initialState: userInitialState,
   reducers: {},
   extraReducers: (builder) => {
     builder
-      .addCase(loginUser.pending, (state) => {
-        state.loginUserRequest = true;
-        state.errorText = '';
-      })
-      .addCase(loginUser.rejected, (state) => {
-        state.loginUserRequest = false;
-        state.isAuthChecked = true;
-        state.errorText = 'Ошибка авторизации';
-      })
       .addCase(loginUser.fulfilled, (state, action) => {
         state.data = action.payload;
         state.loginUserRequest = false;
         state.isAuthenticated = true;
         state.isAuthChecked = true;
-      })
-      .addCase(registerUser.pending, (state) => {
-        state.loginUserRequest = true;
-        state.errorText = '';
-      })
-      .addCase(registerUser.rejected, (state) => {
-        state.loginUserRequest = false;
-        state.isAuthChecked = true;
-        state.errorText = 'Ошибка регистрации';
       })
       .addCase(registerUser.fulfilled, (state, action) => {
         state.data = action.payload;
@@ -66,29 +43,11 @@ export const userSlice = createSlice({
         state.isAuthenticated = true;
         state.isAuthChecked = true;
       })
-      .addCase(logoutUser.pending, (state) => {
-        state.loginUserRequest = true;
-        state.errorText = '';
-      })
-      .addCase(logoutUser.rejected, (state) => {
-        state.loginUserRequest = false;
-        state.isAuthChecked = true;
-        state.errorText = 'Ошибка связи с сервером';
-      })
       .addCase(logoutUser.fulfilled, (state) => {
         state.data = null;
         state.loginUserRequest = false;
         state.isAuthenticated = false;
         state.isAuthChecked = true;
-      })
-      .addCase(updateUser.pending, (state) => {
-        state.loginUserRequest = true;
-        state.errorText = '';
-      })
-      .addCase(updateUser.rejected, (state) => {
-        state.loginUserRequest = false;
-        state.isAuthChecked = true;
-        state.errorText = 'Ошибка связи с сервером';
       })
       .addCase(updateUser.fulfilled, (state, action) => {
         state.data = action.payload;
@@ -96,20 +55,21 @@ export const userSlice = createSlice({
         state.isAuthenticated = true;
         state.isAuthChecked = true;
       })
-      .addCase(checkUserAuth.pending, (state) => {
-        state.loginUserRequest = true;
-        state.errorText = '';
-      })
-      .addCase(checkUserAuth.rejected, (state) => {
-        state.loginUserRequest = false;
-        state.isAuthChecked = true;
-        state.errorText = 'Ошибка';
-      })
       .addCase(checkUserAuth.fulfilled, (state, action) => {
         state.data = action.payload ?? null;
         state.loginUserRequest = false;
         state.isAuthenticated = true;
         state.isAuthChecked = true;
+      })
+      .addMatcher(isPending, (state) => {
+        state.loginUserRequest = true;
+        state.errorText = '';
+      })
+      .addMatcher(isRejected, (state, action: any) => {
+        state.loginUserRequest = false;
+        state.isAuthChecked = true;
+        state.errorText =
+          action.payload ?? action.error.message ?? 'Неизвестная ошибка';
       });
   }
 });

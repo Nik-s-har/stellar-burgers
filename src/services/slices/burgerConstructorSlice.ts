@@ -4,12 +4,12 @@ import { TIngredient, TConstructorIngredient } from '@utils-types';
 import type { RootState } from '../../services/store';
 import { orderBurger } from '@thunk';
 
-type ConstructorState = {
+export type ConstructorState = {
   bun: TConstructorIngredient;
   ingredients: TConstructorIngredient[];
 };
 
-const initialState: ConstructorState = {
+export const constructorInitialState: ConstructorState = {
   bun: {
     _id: '',
     name: '',
@@ -29,7 +29,7 @@ const initialState: ConstructorState = {
 
 const burgerConstructorSlice = createSlice({
   name: 'burgerConstructor',
-  initialState,
+  initialState: constructorInitialState,
   reducers: {
     addToConstructor: {
       reducer: (state, { payload }: PayloadAction<TConstructorIngredient>) => {
@@ -55,13 +55,13 @@ const burgerConstructorSlice = createSlice({
       state.ingredients.splice(action.payload, 1);
     },
     clear: (state) => {
-      state.bun = initialState.bun;
+      state.bun = constructorInitialState.bun;
       state.ingredients = [];
     }
   },
   extraReducers: (builder) => {
     builder.addCase(orderBurger.fulfilled, (state) => {
-      state.bun = initialState.bun;
+      state.bun = constructorInitialState.bun;
       state.ingredients = [];
     });
   }
