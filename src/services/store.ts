@@ -12,7 +12,7 @@ import {
 } from 'react-redux';
 
 //const rootReducer = () => {}; // Заменить на импорт настоящего редьюсера
-const rootReducer = combineReducers({
+export const rootReducer = combineReducers({
   ingredients: ingredientsReducer,
   burgerConstructor: constructorReducer,
   orders: ordersReducer,

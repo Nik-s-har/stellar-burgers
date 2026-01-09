@@ -8,40 +8,46 @@ import type { RootState } from '../../services/store';
 import { getIngredientsApi } from '@api';
 
 // Thunk-функция для запроса данных
-export const getIngredients = createAsyncThunk<TIngredient[]>(
-  'ingredients/getIngredients',
-  async (_, { rejectWithValue }) => {
-    try {
-      const data = await getIngredientsApi();
-      return data;
-    } catch (err) {
-      return rejectWithValue((err as Error).message || 'Unknown error');
-    }
+export const getIngredients = createAsyncThunk<
+  TIngredient[],
+  void,
+  { rejectValue: string } // тип ошибки
+>('ingredients/getIngredients', async (_, { rejectWithValue }) => {
+  try {
+    const data = await getIngredientsApi();
+    return data;
+  } catch (err) {
+    return rejectWithValue(
+      err instanceof Error ? err.message : 'Unknown error'
+    );
   }
-);
+});
 
-type IngredientsState = {
+export type IngredientsState = {
   isIngrediensLoading: boolean;
   buns: TIngredient[];
   mains: TIngredient[];
   sauces: TIngredient[];
+  errorText: string;
 };
 
-const initialState: IngredientsState = {
+export const ingredientsInitialState: IngredientsState = {
   isIngrediensLoading: false,
   buns: [],
   mains: [],
-  sauces: []
+  sauces: [],
+  errorText: ''
 };
 
 const burgerIngredientsSlice = createSlice({
   name: 'ingredients',
-  initialState,
+  initialState: ingredientsInitialState,
   reducers: {},
   extraReducers: (builder) => {
     builder
       .addCase(getIngredients.pending, (state) => {
         state.isIngrediensLoading = true;
+        state.errorText = '';
       })
       .addCase(getIngredients.fulfilled, (state, action) => {
         state.isIngrediensLoading = false;
@@ -52,7 +58,8 @@ const burgerIngredientsSlice = createSlice({
       })
       .addCase(getIngredients.rejected, (state, action) => {
         state.isIngrediensLoading = false;
-        console.log('Что-то пошло не так');
+        state.errorText =
+          action.payload ?? action.error.message ?? 'Unknown error';
       });
   }
 });
