@@ -78,20 +78,7 @@ describe('Тесты синхронных экшенов', () => {
         'https://code.s3.yandex.net/react/code/mineral_rings-large.png',
     };
     const expectedState: ConstructorState = {
-      bun: {
-        _id: '1',
-        name: 'Краторная булка N-200i',
-        type: 'bun',
-        proteins: 80,
-        fat: 24,
-        carbohydrates: 53,
-        calories: 420,
-        price: 1255,
-        image: 'https://code.s3.yandex.net/react/code/bun-02.png',
-        image_large: 'https://code.s3.yandex.net/react/code/bun-02-large.png',
-        image_mobile: 'https://code.s3.yandex.net/react/code/bun-02-mobile.png',
-        id: '1'
-      },
+      ...initialState,
       ingredients: [
         {
           _id: '6',
@@ -151,20 +138,7 @@ describe('Тесты синхронных экшенов', () => {
   });
   test('Удаление ингредиента', () => {
     const expectedState: ConstructorState = {
-      bun: {
-        _id: '1',
-        name: 'Краторная булка N-200i',
-        type: 'bun',
-        proteins: 80,
-        fat: 24,
-        carbohydrates: 53,
-        calories: 420,
-        price: 1255,
-        image: 'https://code.s3.yandex.net/react/code/bun-02.png',
-        image_large: 'https://code.s3.yandex.net/react/code/bun-02-large.png',
-        image_mobile: 'https://code.s3.yandex.net/react/code/bun-02-mobile.png',
-        id: '1'
-      },
+      ...initialState,
       ingredients: [
         {
           _id: '4',
@@ -189,20 +163,7 @@ describe('Тесты синхронных экшенов', () => {
   });
   test('Тест функции moveUp', () => {
     const expectedState: ConstructorState = {
-      bun: {
-        _id: '1',
-        name: 'Краторная булка N-200i',
-        type: 'bun',
-        proteins: 80,
-        fat: 24,
-        carbohydrates: 53,
-        calories: 420,
-        price: 1255,
-        image: 'https://code.s3.yandex.net/react/code/bun-02.png',
-        image_large: 'https://code.s3.yandex.net/react/code/bun-02-large.png',
-        image_mobile: 'https://code.s3.yandex.net/react/code/bun-02-mobile.png',
-        id: '1'
-      },
+      ...initialState,
       ingredients: [
         {
           _id: '4',
@@ -243,20 +204,7 @@ describe('Тесты синхронных экшенов', () => {
   });
   test('Тестирование функции moveDown', () => {
     const expectedState: ConstructorState = {
-      bun: {
-        _id: '1',
-        name: 'Краторная булка N-200i',
-        type: 'bun',
-        proteins: 80,
-        fat: 24,
-        carbohydrates: 53,
-        calories: 420,
-        price: 1255,
-        image: 'https://code.s3.yandex.net/react/code/bun-02.png',
-        image_large: 'https://code.s3.yandex.net/react/code/bun-02-large.png',
-        image_mobile: 'https://code.s3.yandex.net/react/code/bun-02-mobile.png',
-        id: '1'
-      },
+      ...initialState,
       ingredients: [
         {
           _id: '4',

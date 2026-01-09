@@ -61,16 +61,34 @@ export const userSlice = createSlice({
         state.isAuthenticated = true;
         state.isAuthChecked = true;
       })
-      .addMatcher(isPending, (state) => {
-        state.loginUserRequest = true;
-        state.errorText = '';
-      })
-      .addMatcher(isRejected, (state, action: any) => {
-        state.loginUserRequest = false;
-        state.isAuthChecked = true;
-        state.errorText =
-          action.payload ?? action.error.message ?? 'Неизвестная ошибка';
-      });
+      .addMatcher(
+        isPending(
+          loginUser,
+          registerUser,
+          logoutUser,
+          updateUser,
+          checkUserAuth
+        ),
+        (state) => {
+          state.loginUserRequest = true;
+          state.errorText = '';
+        }
+      )
+      .addMatcher(
+        isRejected(
+          loginUser,
+          registerUser,
+          logoutUser,
+          updateUser,
+          checkUserAuth
+        ),
+        (state, action: any) => {
+          state.loginUserRequest = false;
+          state.isAuthChecked = true;
+          state.errorText =
+            action.payload ?? action.error.message ?? 'Неизвестная ошибка';
+        }
+      );
   }
 });
 

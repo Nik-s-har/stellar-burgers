@@ -1,4 +1,9 @@
-import { createSlice, PayloadAction, isPending, isRejected } from '@reduxjs/toolkit';
+import {
+  createSlice,
+  PayloadAction,
+  isPending,
+  isRejected
+} from '@reduxjs/toolkit';
 import { TOrder } from '@utils-types';
 import type { RootState } from '../../services/store';
 import { orderBurger, getOrders, getOrderByNumber } from '../thunk/orderThunk';
@@ -53,15 +58,21 @@ const ordersSlice = createSlice({
           state.orderModalData = action.payload[0];
         }
       )
-      .addMatcher(isPending, (state) => {
-        state.orderRequest = true;
-        state.errorText = '';
-      })
-      .addMatcher(isRejected, (state, action: any) => {
-        state.orderRequest = false;
-        state.errorText =
-          action.payload ?? action.error.message ?? 'Неизвестная ошибка';
-      });
+      .addMatcher(
+        isPending(orderBurger, getOrders, getOrderByNumber),
+        (state) => {
+          state.orderRequest = true;
+          state.errorText = '';
+        }
+      )
+      .addMatcher(
+        isRejected(orderBurger, getOrders, getOrderByNumber),
+        (state, action: any) => {
+          state.orderRequest = false;
+          state.errorText =
+            action.payload ?? action.error.message ?? 'Неизвестная ошибка';
+        }
+      );
   }
 });
 
